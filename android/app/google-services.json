@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "147220726840",
+    "project_id": "medidropnw",
+    "storage_bucket": "medidropnw.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:147220726840:android:15a9a05ca5dba87a9252cd",
+        "android_client_info": {
+          "package_name": "com.example.medidrop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQJuaOtZwuj8f-209hhNfbQug7v_c94dw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
