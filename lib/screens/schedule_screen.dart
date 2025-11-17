@@ -21,14 +21,14 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       textStyle: const TextStyle(fontWeight: FontWeight.w600),
     ).copyWith(
-      foregroundColor: MaterialStateProperty.resolveWith(
-        (states) => states.contains(MaterialState.disabled)
+      foregroundColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.disabled)
             ? Colors.grey.shade400
             : color,
       ),
-      side: MaterialStateProperty.resolveWith(
+      side: WidgetStateProperty.resolveWith(
         (states) => BorderSide(
-          color: states.contains(MaterialState.disabled)
+          color: states.contains(WidgetState.disabled)
               ? Colors.grey.shade300
               : color,
           width: 1.5,
