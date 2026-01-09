@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCare Vehicle Service Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header-section">
+            <div class="header-content">
+                <h1>⚙️ AutoCare Vehicle Service Management System</h1>
+                <p class="subtitle">Quality Vehicle Maintenance, Repairs & Care - Your Trusted Service Partner</p>
+                <div class="header-accent"></div>
+            </div>
+        </header>
+
+        <!-- Vehicle Search Section -->
+        <section class="search-section">
+            <h2>🔍 Search Vehicle</h2>
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Enter vehicle number (e.g., ABC-1234)"
+                    autocomplete="off"
+                >
+                <button class="btn-search" onclick="searchVehicle()">Search</button>
+                <button class="btn-clear-search" onclick="clearSearch()">Clear</button>
+            </div>
+            <div id="searchResults" style="display: none;"></div>
+        </section>
+
+        <!-- Vehicle Service Entry Form -->
+        <section class="form-section">
+            <h2>Vehicle Service Entry</h2>
+            <form id="serviceForm">
+                <div class="form-group">
+                    <label for="vehicleNumber">Vehicle Number:</label>
+                    <input type="text" id="vehicleNumber" required placeholder="e.g., ABC-1234">
+                </div>
+
+                <div class="form-group">
+                    <label for="ownerName">Owner Name:</label>
+                    <input type="text" id="ownerName" required placeholder="Enter owner name">
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicleType">Vehicle Type:</label>
+                    <select id="vehicleType" required>
+                        <option value="">Select Vehicle Type</option>
+                        <option value="Car">Car</option>
+                        <option value="Van">Van</option>
+                        <option value="SUV">SUV</option>
+                        <option value="Bus">Bus</option>
+                        <option value="Bike">Bike</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="serviceType">Service Type:</label>
+                    <select id="serviceType" required>
+                        <option value="">Select Service</option>
+                        <option value="Oil Change">Oil Change</option>
+                        <option value="Tire Rotation">Tire Rotation</option>
+                        <option value="Brake Service">Brake Service</option>
+                        <option value="Engine Repair">Engine Repair</option>
+                        <option value="Full Service">Full Service</option>
+                        <option value="Wash & Polish">Wash & Polish</option>
+                    </select>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="emergencyService">
+                        Emergency Service (Priority Queue)
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">Add to Service Queue</button>
+            </form>
+        </section>
+
+        <!-- Service Slots Display -->
+        <section class="slots-section">
+            <h2>Service Slots Status</h2>
+            <div class="slots-container">
+                <div class="slot-card" id="slot1">
+                    <h3>Slot 1</h3>
+                    <div class="slot-status">FREE</div>
+                    <div class="slot-details"></div>
+                    <button class="btn-complete" onclick="completeService(1)" style="display:none;">Complete Service</button>
+                </div>
+                <div class="slot-card" id="slot2">
+                    <h3>Slot 2</h3>
+                    <div class="slot-status">FREE</div>
+                    <div class="slot-details"></div>
+                    <button class="btn-complete" onclick="completeService(2)" style="display:none;">Complete Service</button>
+                </div>
+                <div class="slot-card" id="slot3">
+                    <h3>Slot 3</h3>
+                    <div class="slot-status">FREE</div>
+                    <div class="slot-details"></div>
+                    <button class="btn-complete" onclick="completeService(3)" style="display:none;">Complete Service</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Waiting Queue Display -->
+        <section class="queue-section">
+            <h2>Waiting Queue</h2>
+            <div class="queue-counter">
+                📊 Total Vehicles in Queue: <span id="queueCount">0</span>
+            </div>
+            <div id="queueVisualization">
+                <p class="empty-message">No vehicles in waiting queue</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <nav class="top-nav footer-nav">
+            <div class="brand">🔔 AutoCare Service Center</div>
+            <div class="nav-contacts">
+                <a href="tel:+94 77-842-8334">📞 +94 77-842-8334</a>
+                <a href="mailto:service@autocare.com">✉️ service@autocare.com</a>
+                <a href="https://facebook.com" target="" rel="">👍 Facebook</a>
+            </div>
+        </nav>
+        <p class="footer-note">🚗 <span>AutoCare</span> © 2026 – Vehicle Service Management System | PDSA Data Structure Demonstration</p>
+    </footer>
+
+    <!-- Edit Vehicle Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ Edit Vehicle Details</h2>
+                <button class="modal-close" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="editForm">
+                <div class="form-group">
+                    <label for="editVehicleNumber">Vehicle Number:</label>
+                    <input type="text" id="editVehicleNumber" disabled style="background: #f0f0f0; cursor: not-allowed;">
+                    <small style="color: #999; margin-top: 4px; display: block;">Cannot be changed</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="editOwnerName">Owner Name:</label>
+                    <input type="text" id="editOwnerName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editVehicleType">Vehicle Type:</label>
+                    <select id="editVehicleType" required>
+                        <option value="">Select Vehicle Type</option>
+                        <option value="Car">Car</option>
+                        <option value="Van">Van</option>
+                        <option value="SUV">SUV</option>
+                        <option value="Bus">Bus</option>
+                        <option value="Bike">Bike</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editServiceType">Service Type:</label>
+                    <select id="editServiceType" required>
+                        <option value="">Select Service</option>
+                        <option value="Oil Change">Oil Change</option>
+                        <option value="Tire Rotation">Tire Rotation</option>
+                        <option value="Brake Service">Brake Service</option>
+                        <option value="Engine Repair">Engine Repair</option>
+                        <option value="Full Service">Full Service</option>
+                        <option value="Wash & Polish">Wash & Polish</option>
+                    </select>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save-changes">Save Changes</button>
+                    <button type="button" class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="node.js"></script>
+    <script src="linkedlist.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
