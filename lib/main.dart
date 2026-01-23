@@ -16,13 +16,11 @@ void main() async {
       options: DefaultFirebaseOptions.currentPlatform,
     );
   } catch (e) {
-    // Firebase already initialized, continue
     if (!e.toString().contains('duplicate-app')) {
       rethrow;
     }
   }
 
-  // Initialize local notifications
   try {
     await NotificationService().init();
   } catch (_) {
