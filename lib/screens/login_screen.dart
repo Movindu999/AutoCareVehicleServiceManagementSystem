@@ -443,8 +443,9 @@ class _LoginScreenState extends State<LoginScreen>
               ),
               validator: (v) {
                 if (v == null || v.isEmpty) return 'Password required';
-                if (v.length < 6)
+                if (v.length < 6) {
                   return 'Password must be at least 6 characters';
+                }
                 return null;
               },
             ),
